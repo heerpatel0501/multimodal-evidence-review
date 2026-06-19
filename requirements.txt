@@ -1,0 +1,7 @@
+pandas
+google-genai==0.3.0
+pydantic==2.8.2
+python-dotenv
+fastapi
+uvicorn
+python-multipart
