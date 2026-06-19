@@ -87,9 +87,20 @@ document.getElementById('claimForm').addEventListener('submit', async function(e
             body: formData
         });
         
-        const data = await response.json();
+        let data;
+        try {
+            data = await response.json();
+        } catch (e) {
+            // Handle the case where GitHub Pages returns a 404 HTML page instead of JSON
+            if (window.location.hostname.includes('github.io')) {
+                throw new Error("This is a GitHub Pages static preview! The AI backend cannot run here. Please run 'python code/app.py' locally to actually process claims.");
+            }
+            throw new Error("API returned an invalid response. Is the Python backend running?");
+        }
         
-        if (data.error) throw new Error(data.error);
+        if (!response.ok) {
+            throw new Error(data.error || 'Server error occurred');
+        }
         
         // Parse results
         const statusClass = 
